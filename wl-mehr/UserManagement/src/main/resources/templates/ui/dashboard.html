@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ui/fragments/common :: head(${title})}"></head>
+<body>
+<nav th:replace="~{ui/fragments/common :: topbar}"></nav>
+<div class="d-flex">
+    <aside th:replace="~{ui/fragments/common :: sidebar('dashboard')}"></aside>
+    <main class="app-main flex-grow-1">
+        <div class="app-page-header">
+            <h1 th:text="${title}">مدیریت کاربران سامانه هوش تجاری</h1>
+            <p class="page-subtitle">مشاهده سریع وضعیت و دسترسی به صفحات عملیاتی هر موجودیت</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="stat-label">تعداد کاربران</div>
+                            <div class="stat-value" th:text="${usersCount}">0</div>
+                        </div>
+                        <div class="stat-icon bg-primary-subtle text-primary"><i class="fa-solid fa-user"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="stat-label">تعداد گروه‌ها</div>
+                            <div class="stat-value" th:text="${groupsCount}">0</div>
+                        </div>
+                        <div class="stat-icon bg-success-subtle text-success"><i class="fa-solid fa-users-rectangle"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-card">
+            <!-- <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fa-solid fa-server ms-2"></i>وضعیت زیرساخت</span>
+                <div class="d-inline-flex align-items-center gap-2 flex-nowrap text-nowrap">
+                    <span class="text-muted">WebLogic:</span>
+                    <span th:if="${backendAvailable == true}" class="badge rounded-pill text-bg-success">در دسترس</span>
+                    <span th:if="${backendAvailable == false}" class="badge rounded-pill text-bg-danger">خارج از سرویس</span>
+                    <span th:if="${backendAvailable == null}" class="badge rounded-pill text-bg-secondary">نامشخص</span>
+                </div>
+            </div> -->
+            <div class="card-body">
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a th:href="@{/ui/users}" class="btn btn-outline-primary w-100"><i class="fa-solid fa-users ms-2"></i>مدیریت کاربران</a>
+                    </div>
+                    <div class="col-md-4">
+                        <a th:href="@{/ui/groups}" class="btn btn-outline-success w-100"><i class="fa-solid fa-user-group ms-2"></i>مدیریت گروه‌ها</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{ui/fragments/common :: scripts}"></div>
+</body>
+</html>

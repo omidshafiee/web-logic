@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ui/fragments/common :: head(${title})}"></head>
+<body>
+<nav th:replace="~{ui/fragments/common :: topbar}"></nav>
+<div class="container py-4">
+    <div th:replace="~{ui/fragments/common :: alerts}"></div>
+
+    <div class="app-page-header">
+        <h1 th:text="${title} + ' - ' + ${roleName}">ویرایش نقش</h1>
+        <p class="page-subtitle">نمایش وضعیت نقش و عملیات حذف</p>
+    </div>
+    <div class="app-card">
+        <div class="card-body">
+            <div class="info-row">
+                <div class="info-label">نام نقش</div>
+                <div class="info-value" th:text="${roleName}">role1</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">وضعیت</div>
+                <div class="info-value">
+                    <span class="badge" th:classappend="${exists} ? ' text-bg-success' : ' text-bg-danger'"
+                          th:text="${exists} ? 'موجود' : 'ناموجود'">موجود</span>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <form th:action="@{/ui/roles/{r}/delete(r=${roleName})}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('نقش حذف شود؟')">
+                        <i class="fa-solid fa-trash ms-2"></i>حذف نقش
+                    </button>
+                </form>
+                <a th:href="@{/ui/roles}" class="btn btn-outline-secondary">بازگشت به فهرست نقش‌ها</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{ui/fragments/common :: scripts}"></div>
+</body>
+</html>

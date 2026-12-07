@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ui/fragments/common :: head(${title})}"></head>
+<body>
+<nav th:replace="~{ui/fragments/common :: topbar}"></nav>
+<div class="container py-4">
+    <div th:replace="~{ui/fragments/common :: alerts}"></div>
+
+    <div class="app-page-header">
+        <h1 th:text="${title} + ' - ' + ${username}">ویرایش کاربر</h1>
+        <p class="page-subtitle">عملیات نگهداری کاربر، بازنشانی رمز و مدیریت عضویت‌ها</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="app-card h-100">
+                <div class="card-header">اطلاعات کاربر</div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <div class="info-label">نام کاربری</div>
+                        <div class="info-value" th:text="${username}">user1</div>
+                    </div>
+                    <form th:action="@{/ui/users/{u}/profile(u=${username})}" method="post">
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label class="form-label">نام نمایشی</label>
+                                <input class="form-control" name="displayName" th:value="${displayName}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">ایمیل</label>
+                                <input type="email" class="form-control" name="email" th:value="${email}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">موبایل</label>
+                                <input class="form-control" name="mobile" th:value="${mobile}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">وضعیت</label>
+                                <select class="form-select" name="status">
+                                    <option value="ACTIVE" th:selected="${status == 'ACTIVE'}">ACTIVE</option>
+                                    <option value="INACTIVE" th:selected="${status == 'INACTIVE'}">INACTIVE</option>
+                                    <option value="LOCKED" th:selected="${status == 'LOCKED'}">LOCKED</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">توضیحات</label>
+                                <textarea class="form-control" rows="3" name="description" th:text="${description}"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">دپارتمان</label>
+                                <input class="form-control" name="department" th:value="${department}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">شعبه</label>
+                                <input class="form-control" name="branch" th:value="${branch}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">عنوان شغلی</label>
+                                <input class="form-control" name="jobTitle" th:value="${jobTitle}">
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="true" id="locked" name="locked" th:checked="${locked}">
+                                    <label class="form-check-label" for="locked">کاربر قفل است</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk ms-2"></i>ذخیره مشخصات</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="form-section-title">بازنشانی رمز عبور</div>
+                    <form th:action="@{/ui/users/{u}/reset-password(u=${username})}" method="post" class="d-flex gap-2">
+                        <input type="password" class="form-control" name="newPassword" placeholder="رمز جدید" required>
+                        <button class="btn btn-warning" type="submit"><i class="fa-solid fa-key ms-2"></i>بازنشانی</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="app-card h-100">
+                <div class="card-header">گروه‌های کاربر</div>
+                <div class="card-body">
+                    <form th:action="@{/ui/users/{u}/groups/add(u=${username})}" method="post" class="d-flex gap-2 mb-3">
+                        <select class="form-select" name="groupName" required>
+                            <option value="">انتخاب گروه</option>
+                            <option th:each="g : ${allGroups}" th:text="${g}" th:value="${g}">group</option>
+                        </select>
+                        <button class="btn btn-success" type="submit"><i class="fa-solid fa-plus"></i></button>
+                    </form>
+                    <div th:if="${#lists.isEmpty(groups)}" class="text-muted">عضویتی ثبت نشده است.</div>
+                    <ul class="list-group" th:if="${!#lists.isEmpty(groups)}">
+                        <li class="list-group-item d-flex justify-content-between align-items-center" th:each="g : ${groups}">
+                            <span th:text="${g}">group1</span>
+                            <form th:action="@{/ui/users/{u}/groups/remove(u=${username})}" method="post" class="m-0">
+                                <input type="hidden" name="groupName" th:value="${g}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-xmark"></i></button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a th:href="@{/ui/users}" class="btn btn-outline-secondary">بازگشت به فهرست کاربران</a>
+    </div>
+</div>
+<div th:replace="~{ui/fragments/common :: scripts}"></div>
+</body>
+</html>

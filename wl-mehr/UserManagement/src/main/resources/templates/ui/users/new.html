@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ui/fragments/common :: head(${title})}"></head>
+<body>
+<nav th:replace="~{ui/fragments/common :: topbar}"></nav>
+<div class="container py-4">
+    <div class="app-page-header">
+        <h1 th:text="${title}">ایجاد کاربر</h1>
+        <p class="page-subtitle">ثبت کاربر جدید در WebLogic و همگام‌سازی با Oracle</p>
+    </div>
+    <div class="app-card">
+        <div class="card-body">
+            <form th:action="@{/ui/users/new}" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">نام کاربری</label>
+                        <input class="form-control" name="username" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">رمز عبور اولیه</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">نام نمایشی</label>
+                        <input class="form-control" name="displayName">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">ایمیل</label>
+                        <input type="email" class="form-control" name="email">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">موبایل</label>
+                        <input class="form-control" name="mobile">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">وضعیت</label>
+                        <select class="form-select" name="status">
+                            <option value="ACTIVE" th:selected="${status == 'ACTIVE'}">ACTIVE</option>
+                            <option value="INACTIVE">INACTIVE</option>
+                            <option value="LOCKED">LOCKED</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">توضیحات</label>
+                        <textarea class="form-control" rows="3" name="description"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">دپارتمان</label>
+                        <input class="form-control" name="department">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">شعبه</label>
+                        <input class="form-control" name="branch">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">عنوان شغلی</label>
+                        <input class="form-control" name="jobTitle">
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" value="true" id="locked" name="locked" th:checked="${locked}">
+                            <label class="form-check-label" for="locked">کاربر قفل است</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check ms-2"></i>ثبت کاربر</button>
+                    <a th:href="@{/ui/users}" class="btn btn-outline-secondary">بازگشت</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div th:replace="~{ui/fragments/common :: scripts}"></div>
+</body>
+</html>

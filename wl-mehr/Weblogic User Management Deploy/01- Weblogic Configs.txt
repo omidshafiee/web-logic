@@ -1,0 +1,68 @@
+------------------------------------------------------------------------
+Weblogic datasource:
+
+JNDI Name: jdbc/AuthDataSource
+Database Type: Oracle
+Driver: Oracle’s Driver (Thin XA or non-XA)
+URL:jdbc:oracle:thin:@<host>:<port>/<service>
+User / Password: Environment-specific DB account
+
+
+
+
+------------------------------------------------------------------------
+Start Server Arguments:
+Environment-> Server -> AdminServer:
+
+-Dum.api.security.username=<um-admin> 
+-Dum.api.security.password=<strong-password> 
+-Dweblogic.admin.url=t3://<host>:<port>:<host>:<port> 
+-Dweblogic.admin.username=<weblogic admin user>
+-Dweblogic.admin.password=<weblogic admin password>
+
+
+-Dweblogic.admin.url=t3://192.168.50.135:7001
+-Dweblogic.admin.username=weblogic
+-Dweblogic.admin.password=weblogic123 
+-SYNC_DB_URL=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB 
+-DSYNC_DB_USERNAME=omid 
+-DSYNC_DB_PASSWORD=omid123
+
+------------------------------------------------------------------------
+
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dsync.db.url=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB"
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dsync.db.username=omid"
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dsync.db.password=omid123"
+
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dweblogic.admin.url=t3://192.168.50.135:7001"
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dweblogic.admin.username=weblogic"
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dweblogic.admin.password=weblogic123"
+export JAVA_OPTIONS
+
+
+------------------------------------------------------------------------
+
+-Dsync.db.url=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB
+-Dsync.db.username=omid
+-Dsync.db.password=omid123
+
+-Dweblogic.admin.url=t3://192.168.50.135:7001
+-Dweblogic.admin.username=weblogic
+-Dweblogic.admin.password=weblogic123
+
+
+
+
+
+------------------------------------------------------------------------
+or in linux set environment variables:
+export JAVA_OPTIONS="-Dum.api.security.username=umPhrase2026 -Dum.api.security.password=umPhrase2026 -Dweblogic.admin.url=t3://192.168.50.135:7001 -Dweblogic.admin.username=weblogic -Dweblogic.admin.password=weblogic123 -Dsync.db.url=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB -Dsync.db.username=omid -Dsync.db.password=omid123"
+
+
+export JAVA_OPTIONS="-Dsync.db.url=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB -Dsync.db.username=omid -Dsync.db.password=omid123"
+
+
+-DSYNC_DB_URL=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB -DSYNC_DB_USERNAME=omid -DSYNC_DB_PASSWORD=omid123
+
+
+Dsync.db.url=jdbc:oracle:thin:@//192.168.50.135:1521/ORCLPDB Dsync.db.username=omid - Dsync.db.password=omid123

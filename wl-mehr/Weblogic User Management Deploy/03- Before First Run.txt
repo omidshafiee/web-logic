@@ -1,0 +1,4 @@
+After set all previuse configs now sync application database from weblogic 12c server.
+Call this api by any means:
+
+{{baseUrl}}/api/um/sync/oracle

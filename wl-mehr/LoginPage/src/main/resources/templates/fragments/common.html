@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">ورود به سامانه هوش تجاری</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/all.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<div th:fragment="brand" class="col-lg-6 d-none d-lg-flex auth-brand-panel">
+    <div class="auth-brand-header">
+        <img th:src="@{/images/Bank-Mehr-Iran.png}" alt="Bank Mehr Iran Logo" class="auth-brand-logo auth-brand-logo-primary">
+        <h1>ورود به سامانه هوش تجاری</h1>
+        <img th:src="@{/images/mehrcom-data-logo.png}" alt="Mehrcom Data Logo" class="auth-brand-logo auth-brand-logo-secondary">
+    </div>
+</div>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</th:block>
+
+</body>
+</html>

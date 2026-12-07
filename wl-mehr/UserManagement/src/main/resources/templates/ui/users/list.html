@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ui/fragments/common :: head(${title})}"></head>
+<body>
+<nav th:replace="~{ui/fragments/common :: topbar}"></nav>
+<div class="d-flex">
+    <aside th:replace="~{ui/fragments/common :: sidebar('users')}"></aside>
+    <main class="app-main flex-grow-1">
+        <div th:replace="~{ui/fragments/common :: alerts}"></div>
+
+        <div class="app-page-header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 th:text="${title}">مدیریت کاربران</h1>
+                <p class="page-subtitle">
+                    جستجو، مشاهده، حذف و ورود به صفحه ویرایش کاربران
+                    <!-- <span class="badge bg-light text-dark me-2" th:text="${usersSourceLabel}">Oracle DB</span> -->
+                </p>
+            </div>
+            <a th:href="@{/ui/users/new}" class="btn btn-primary"><i class="fa-solid fa-plus ms-2"></i>کاربر جدید</a>
+        </div>
+
+        <div class="app-card mb-3">
+            <div class="card-body">
+                <form method="get" th:action="@{/ui/users}" class="row g-2 align-items-center">
+                    <div class="col-md-10">
+                        <input type="text" class="form-control" name="q" th:value="${query}" placeholder="جستجو بر اساس نام کاربری">
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass ms-2"></i>جستجو</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-3">
+                <div class="stat-card h-100">
+                    <div class="stat-accent bg-primary"></div>
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <div class="stat-label">کل کاربران</div>
+                            <div class="stat-value" th:text="${totalCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card h-100">
+                    <div class="stat-accent bg-info"></div>
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="fa-solid fa-filter"></i></div>
+                        <div>
+                            <div class="stat-label">نتیجه جستجو</div>
+                            <div class="stat-value" th:text="${filteredCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card h-100">
+                    <div class="stat-accent bg-success"></div>
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-user-check"></i></div>
+                        <div>
+                            <div class="stat-label">کاربران عضو گروه</div>
+                            <div class="stat-value" th:text="${usersWithGroupsCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card h-100">
+                    <div class="stat-accent bg-primary-dark"></div>
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-diagram-project"></i></div>
+                        <div>
+                            <div class="stat-label">مجموع عضویت‌ها</div>
+                            <div class="stat-value" th:text="${groupMembershipsCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-card">
+            <div class="card-header">فهرست کاربران</div>
+            <div class="card-body p-0">
+                <table class="table table-hover app-table mb-0">
+                    <thead>
+                    <tr>
+                        <th class="px-3">نام کاربری</th>
+                        <th>نام و نام خانوادگی</th>
+                        <th>واحد</th>
+                        <th>شعبه</th>
+                        <th class="text-center">تعداد گروه</th>
+                        <th class="text-center">عملیات</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="6" class="text-center py-4 text-muted">موردی یافت نشد</td>
+                    </tr>
+                    <tr th:each="item : ${items}">
+                        <td class="px-3">
+                            <div class="entity-name" th:text="${item.username}">user1</div>
+                            <!-- <div class="entity-meta">شناسه کاربری سامانه</div> -->
+                        </td>
+                        <td class="text-muted">
+                            <span th:text="${#strings.isEmpty(item.displayName) ? '—' : item.displayName}">display name</span>
+                        </td>
+                        <td class="text-muted">
+                            <span th:text="${#strings.isEmpty(item.department) ? '—' : item.department}">department</span>
+                        </td>
+                        <td class="text-muted">
+                            <span th:text="${#strings.isEmpty(item.branch) ? '—' : item.branch}">branch</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="entity-count-badge" th:text="${item.groupsCount}">0</span>
+                        </td>
+                        <td class="text-center table-actions">
+                            <a th:href="@{/ui/users/{u}/edit(u=${item.username})}" class="btn btn-sm btn-outline-info me-1"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <form th:action="@{/ui/users/{u}/delete(u=${item.username})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('کاربر حذف شود؟')"><i class="fa-solid fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{ui/fragments/common :: scripts}"></div>
+</body>
+</html>

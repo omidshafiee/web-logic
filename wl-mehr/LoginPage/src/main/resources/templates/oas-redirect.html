@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('در حال انتقال به سامانه')}"></head>
+<body class="auth-page">
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="text-center">
+        <p>در حال انتقال به سامانه هوش تجاری...</p>
+        <th:block th:remove="all">th:attr (not th:action) on purpose: th:action would add this app's CSRF field to the form sent to OAS</th:block>
+        <form id="oasForm" th:attr="action=${actionUrl}" method="post" autocomplete="off">
+            <input type="hidden" th:name="${usernameField}" th:value="${username}">
+            <input type="hidden" th:name="${passwordField}" th:value="${password}">
+            <input type="hidden" th:each="f : ${extraFields}" th:name="${f.key}" th:value="${f.value}">
+            <noscript>
+                <button type="submit" class="btn btn-primary">ادامه</button>
+            </noscript>
+        </form>
+    </div>
+</div>
+<script th:src="@{/js/oas-redirect.js}"></script>
+</body>
+</html>

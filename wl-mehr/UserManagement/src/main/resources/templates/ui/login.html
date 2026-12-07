@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{ui/fragments/common :: head('مدیریت کاربران سامانه هوش تجاری')}"></head>
+<body class="auth-page">
+<div class="container-fluid min-vh-100">
+    <div class="row min-vh-100">
+        <div class="col-lg-6 d-none d-lg-flex auth-brand-panel">
+            <div class="auth-brand-header">
+                <img th:src="@{/images/Bank-Mehr-Iran.png}" alt="Bank Mehr Iran Logo" class="auth-brand-logo auth-brand-logo-primary">
+                <h1>مدیریت کاربران سامانه هوش تجاری</h1>
+                <img th:src="@{/images/mehrcom-data-logo.png}" alt="Mehrcom Data Logo" class="auth-brand-logo auth-brand-logo-secondary">
+            </div>
+
+        </div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center auth-form-panel">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <!-- <img th:src="@{/images/Bank-Mehr-Iran.png}" alt="Bank Mehr Iran Logo" class="auth-card-logo"> -->
+                    <h2>ورود به پنل</h2>
+                    <!-- <p class="text-muted mb-0">فقط با کاربر admin1 وارد شوید</p> -->
+                </div>
+                <div class="auth-card-body">
+                    <div th:if="${param.error}" class="alert alert-danger">
+                         نام کاربری یا گذرواژه اشتباه است.
+                    </div>
+                    <div th:if="${param.sessionActive}" class="alert alert-danger">
+                        نشست قبلی هنوز فعال است
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-success">
+                        با موفقیت از سامانه خارج شدید.
+                    </div>
+
+                    <form th:action="@{/login}" method="post" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label" for="username">نام کاربری</label>
+                            <input id="username" name="username" type="text" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" for="password">رمز عبور</label>
+                            <input id="password" name="password" type="password" class="form-control" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-right-to-bracket ms-2"></i>ورود
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{ui/fragments/common :: scripts}"></div>
+</body>
+</html>

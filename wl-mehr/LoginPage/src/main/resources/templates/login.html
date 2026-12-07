@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('ورود به سامانه هوش تجاری')}"></head>
+<body class="auth-page">
+<div class="container-fluid min-vh-100">
+    <div class="row min-vh-100">
+        <div th:replace="~{fragments/common :: brand}"></div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center auth-form-panel">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <h2>ورود به پنل</h2>
+                </div>
+                <div class="auth-card-body">
+                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+                    <div th:if="${param.reset}" class="alert alert-success">
+                        رمز عبور با موفقیت تغییر کرد. اکنون وارد شوید.
+                    </div>
+
+                    <form th:action="@{/login}" method="post" autocomplete="off">
+                        <div class="mb-3">
+                            <label class="form-label" for="username">نام کاربری</label>
+                            <input id="username" name="username" type="text" maxlength="128"
+                                   th:value="${username}" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="password">رمز عبور</label>
+                            <input id="password" name="password" type="password" maxlength="128"
+                                   class="form-control" autocomplete="current-password" required>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-right-to-bracket ms-2"></i>ورود
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <a th:href="@{/forgot-password}">فراموشی رمز عبور</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

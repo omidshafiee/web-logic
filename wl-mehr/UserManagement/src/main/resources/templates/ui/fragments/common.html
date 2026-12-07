@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">مدیریت کاربران سامانه هوش تجاری</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/all.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<nav th:fragment="topbar" class="navbar navbar-expand-lg navbar-dark app-navbar px-3">
+    <a class="navbar-brand d-flex align-items-center app-navbar-brand-right" th:href="@{/ui}">
+        <span>مدیریت کاربران سامانه هوش تجاری</span>
+    </a>
+    <div class="ms-auto app-navbar-actions">
+        <form th:action="@{/logout}" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-light btn-sm app-navbar-logout-btn"
+                    aria-label="خروج" title="خروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </form>
+        <img th:src="@{/images/mehrcom-data-logo.png}" alt="Mehrcom Data Logo" class="app-navbar-action-logo">
+    </div>
+</nav>
+
+<aside th:fragment="sidebar(activeMenu)" class="app-sidebar">
+    <div class="app-sidebar-label">ناوبری سامانه</div>
+    <ul class="nav flex-column gap-1">
+        <li class="nav-item"><a class="nav-link" th:classappend="${activeMenu == 'dashboard'} ? ' active'" th:href="@{/ui}"><i class="fa-solid fa-chart-line"></i>داشبورد</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${activeMenu == 'users'} ? ' active'" th:href="@{/ui/users}"><i class="fa-solid fa-users"></i>کاربران</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${activeMenu == 'groups'} ? ' active'" th:href="@{/ui/groups}"><i class="fa-solid fa-user-group"></i>گروه‌ها</a></li>
+    </ul>
+</aside>
+
+<th:block th:fragment="alerts">
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</th:block>
+
+</body>
+</html>

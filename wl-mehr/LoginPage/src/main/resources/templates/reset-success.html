@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('رمز عبور تغییر کرد')}"></head>
+<body class="auth-page">
+<div class="container-fluid min-vh-100">
+    <div class="row min-vh-100">
+        <div th:replace="~{fragments/common :: brand}"></div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center auth-form-panel">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <h2>رمز عبور تغییر کرد</h2>
+                </div>
+                <div class="auth-card-body">
+                    <div class="alert alert-success">رمز عبور شما با موفقیت تغییر کرد.</div>
+                    <div class="d-grid">
+                        <a class="btn btn-primary" th:href="@{/login(reset=true)}">ورود به سامانه</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

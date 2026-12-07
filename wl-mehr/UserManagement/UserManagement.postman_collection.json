@@ -1,0 +1,386 @@
+{
+  "info": {
+    "_postman_id": "f0bde8f0-2afb-4e4a-bf3c-5f6f2f61de11",
+    "name": "UserManagement API - Latest",
+    "description": "Complete collection based on latest code changes (includes sync endpoints).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{apiUsername}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{apiPassword}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://192.168.50.135:7001/weblogic-security",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "test.user",
+      "type": "string"
+    },
+    {
+      "key": "groupName",
+      "value": "test-group",
+      "type": "string"
+    },
+    {
+      "key": "apiUsername",
+      "value": "weblogic",
+      "type": "string"
+    },
+    {
+      "key": "apiPassword",
+      "value": "weblogic123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "GET /health/live",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/live"
+          }
+        },
+        {
+          "name": "GET /health/ready",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/ready"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sync",
+      "item": [
+        {
+          "name": "POST /api/um/sync/oracle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/sync/oracle"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UI API",
+      "item": [
+        {
+          "name": "GET /ui/api/summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ui/api/summary"
+          }
+        },
+        {
+          "name": "GET /ui/api/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ui/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UM Users",
+      "item": [
+        {
+          "name": "POST /api/um/users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"P@ssw0rd!\",\n  \"description\": \"Created from Postman\"\n}"
+            },
+            "url": "{{baseUrl}}/api/um/users"
+          }
+        },
+        {
+          "name": "PUT /api/um/users/admin/reset-password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"newPassword\": \"NewP@ssw0rd!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/um/users/admin/reset-password"
+          }
+        },
+        {
+          "name": "PUT /api/um/users/change-password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"oldPassword\": \"P@ssw0rd!\",\n  \"newPassword\": \"NewP@ssw0rd!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/um/users/change-password"
+          }
+        },
+        {
+          "name": "DELETE /api/um/users/{username}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users/{{username}}"
+          }
+        },
+        {
+          "name": "GET /api/um/users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users"
+          }
+        },
+        {
+          "name": "GET /api/um/users/{username}/exists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users/{{username}}/exists"
+          }
+        },
+        {
+          "name": "GET /api/um/users/{username}/description",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users/{{username}}/description"
+          }
+        },
+        {
+          "name": "GET /api/um/users/{username}/groups",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users/{{username}}/groups"
+          }
+        },
+        {
+          "name": "POST /api/um/users/{username}/groups/{groupName}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users/{{username}}/groups/{{groupName}}"
+          }
+        },
+        {
+          "name": "DELETE /api/um/users/{username}/groups/{groupName}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/users/{{username}}/groups/{{groupName}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UM Groups",
+      "item": [
+        {
+          "name": "POST /api/um/groups",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"{{groupName}}\",\n  \"description\": \"Created from Postman\"\n}"
+            },
+            "url": "{{baseUrl}}/api/um/groups"
+          }
+        },
+        {
+          "name": "DELETE /api/um/groups/{groupName}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/groups/{{groupName}}"
+          }
+        },
+        {
+          "name": "GET /api/um/groups",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/groups"
+          }
+        },
+        {
+          "name": "GET /api/um/groups/{groupName}/exists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/groups/{{groupName}}/exists"
+          }
+        },
+        {
+          "name": "GET /api/um/groups/{groupName}/members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/groups/{{groupName}}/members"
+          }
+        },
+        {
+          "name": "POST /api/um/groups/members (query)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/um/groups/members?groupName={{groupName}}&username={{username}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "um",
+                "groups",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "groupName",
+                  "value": "{{groupName}}"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /api/um/groups/members/body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"{{groupName}}\",\n  \"username\": \"{{username}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/um/groups/members/body"
+          }
+        },
+        {
+          "name": "DELETE /api/um/groups/members (query)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/um/groups/members?groupName={{groupName}}&username={{username}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "um",
+                "groups",
+                "members"
+              ],
+              "query": [
+                {
+                  "key": "groupName",
+                  "value": "{{groupName}}"
+                },
+                {
+                  "key": "username",
+                  "value": "{{username}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/um/groups/members/body",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"{{groupName}}\",\n  \"username\": \"{{username}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/um/groups/members/body"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UM Roles",
+      "item": [
+        {
+          "name": "GET /api/um/roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/um/roles"
+          }
+        }
+      ]
+    }
+  ]
+}

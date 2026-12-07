@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<weblogic-web-app xmlns="http://xmlns.oracle.com/weblogic/weblogic-web-app"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://xmlns.oracle.com/weblogic/weblogic-web-app
+                  http://www.oracle.com/technology/weblogic/weblogic-web-app.xsd">
+
+    <container-descriptor>
+        <prefer-application-packages>
+            <package-name>org.springframework.*</package-name>
+            <package-name>org.apache.*</package-name>
+            <package-name>com.fasterxml.jackson.*</package-name>
+            <package-name>javax.validation.*</package-name>
+            <package-name>org.hibernate.validator.*</package-name>
+            <package-name>org.jboss.logging.*</package-name>
+            <package-name>com.fasterxml.classmate.*</package-name>
+            <package-name>javax.mail.*</package-name>
+            <package-name>com.sun.mail.*</package-name>
+        </prefer-application-packages>
+    </container-descriptor>
+
+    <!-- Separate session cookie so it does not collide with OAS cookies on the same host -->
+    <session-descriptor>
+        <cookie-name>OASLOGINSESSIONID</cookie-name>
+        <cookie-http-only>true</cookie-http-only>
+    </session-descriptor>
+
+    <context-root>OAS-login</context-root>
+</weblogic-web-app>
